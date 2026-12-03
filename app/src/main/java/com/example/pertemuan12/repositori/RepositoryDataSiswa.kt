@@ -11,6 +11,9 @@ interface RepositoryDataSiswa {
     suspend fun postDataSiswa(
         dataSiswa: DataSiswa
     ): Response<Void>
+
+    suspend fun getSatuSiswa(id: Int): DataSiswa
+
 }
 
 class JaringanRepositoryDataSiswa(
