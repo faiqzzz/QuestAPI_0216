@@ -1,13 +1,18 @@
 <resources>
+    <string name="app_name">Data Siswa</string>
+    <string name="home_siswa">Daftar Siswa</string>
+    <string name="string_error">Gagal Loading</string>
     <string name="entry_siswa">Tambah Siswa</string>
-    <string name="back">back</string>
+    <string name="back">Back</string>
     <string name="nama">Nama Siswa*</string>
     <string name="alamat">Alamat Siswa*</string>
-    <string name="telpon">Telpon Siswa*</string>
-    <string name="nama1">Nama Siswa  :</string>
+    <string name="telpon">Telepon Siswa*</string>
+    <string name="telfon">Telepon Siswa*</string>
+    <string name="nama1">Nama Siswa :</string>
     <string name="alamat1">Alamat Siswa :</string>
-    <string name="telpon1">Telpon Siswa :</string>
-    <string name="required_field">required_field</string>
+    <string name="telpon1">Telepon Siswa :</string>
+    <string name="telfon1">Telepon Siswa :</string>
+    <string name="required_field">* Wajib diisi</string>
     <string name="btn_submit">Submit</string>
     <string name="delete">Hapus</string>
     <string name="update">Edit</string>

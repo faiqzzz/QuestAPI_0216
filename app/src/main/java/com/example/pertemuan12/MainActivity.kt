@@ -5,8 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.example.pertemuan12.ui.theme.Pertemuan12Theme
 import com.example.pertemuan12.uicontroller.route.DataSiswaApp
@@ -19,12 +18,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             Pertemuan12Theme {
-                Scaffold(
+                Surface(
                     modifier = Modifier.fillMaxSize()
-                ) { innerPadding ->
-                    DataSiswaApp(
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                ) {
+                    DataSiswaApp()
                 }
             }
         }

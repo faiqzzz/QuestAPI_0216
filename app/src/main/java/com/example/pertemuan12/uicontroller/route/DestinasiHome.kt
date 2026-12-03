@@ -4,5 +4,5 @@ import com.example.pertemuan12.R
 
 object DestinasiHome : DestinasiNavigasi {
     override val route = "home"
-    override val titleRes = R.string.home_siswa
+    override val titleRes = R.string.app_name
 }

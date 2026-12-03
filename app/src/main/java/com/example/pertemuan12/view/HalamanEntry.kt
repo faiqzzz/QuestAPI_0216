@@ -5,9 +5,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -17,31 +22,28 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pertemuan12.R
 import com.example.pertemuan12.uicontroller.route.DestinasiEntry
-import com.example.pertemuan12.viewmodel.EntryViewModel.UIStateSiswa
-import com.example.pertemuan12.viewmodel.EntryViewModel.DetailSiswa
-import kotlinx.coroutines.launch
+import com.example.pertemuan12.viewmodel.DetailSiswa
 import com.example.pertemuan12.viewmodel.EntryViewModel
 import com.example.pertemuan12.viewmodel.PenyediaViewModel
+import com.example.pertemuan12.viewmodel.UIStateSiswa
+import kotlinx.coroutines.launch
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EntrySiswaScreen(
     navigateBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: EntryViewModel = viewModel(
-        factory = PenyediaViewModel.Factory
-    )
+    viewModel: EntryViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val coroutineScope = rememberCoroutineScope()
-    val scrollBehavior =
-        TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
     Scaffold(
-        modifier = modifier.nestedScroll(
-            scrollBehavior.nestedScrollConnection
-        ),
+        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             SiswaTopAppBar(
                 title = stringResource(DestinasiEntry.titleRes),
@@ -51,14 +53,12 @@ fun EntrySiswaScreen(
             )
         }
     ) { innerPadding ->
-
         EntrySiswaBody(
             uiStateSiswa = viewModel.uiStateSiswa,
             onSiswaValueChange = viewModel::updateUiState,
             onSaveClick = {
                 coroutineScope.launch {
                     val berhasil = viewModel.addSiswa()
-
                     if (berhasil) {
                         navigateBack()
                     }
@@ -92,11 +92,10 @@ fun EntrySiswaBody(
             onValueChange = onSiswaValueChange,
             modifier = Modifier.fillMaxWidth()
         )
-
         Button(
             onClick = onSaveClick,
             enabled = uiStateSiswa.isEntryValid,
-            shape = androidx.compose.material3.MaterialTheme.shapes.small,
+            shape = MaterialTheme.shapes.small,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(stringResource(R.string.btn_submit))
@@ -117,43 +116,27 @@ fun FormTambahSiswa(
             dimensionResource(id = R.dimen.padding_medium)
         )
     ) {
-        androidx.compose.material3.OutlinedTextField(
+        OutlinedTextField(
             value = detailSiswa.nama,
-            onValueChange = {
-                onValueChange(detailSiswa.copy(nama = it))
-            },
-            label = {
-                Text(stringResource(R.string.nama))
-            },
+            onValueChange = { onValueChange(detailSiswa.copy(nama = it)) },
+            label = { Text(stringResource(R.string.nama)) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
         )
-
-        androidx.compose.material3.OutlinedTextField(
+        OutlinedTextField(
             value = detailSiswa.alamat,
-            onValueChange = {
-                onValueChange(detailSiswa.copy(alamat = it))
-            },
-            label = {
-                Text(stringResource(R.string.alamat))
-            },
+            onValueChange = { onValueChange(detailSiswa.copy(alamat = it)) },
+            label = { Text(stringResource(R.string.alamat)) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
         )
-
-        androidx.compose.material3.OutlinedTextField(
-            value = detailSiswa.telfon,
-            onValueChange = {
-                onValueChange(detailSiswa.copy(telfon = it))
-            },
-            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
-            ),
-            label = {
-                Text(stringResource(R.string.telfon))
-            },
+        OutlinedTextField(
+            value = detailSiswa.telpon,
+            onValueChange = { onValueChange(detailSiswa.copy(telpon = it)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            label = { Text(text = stringResource(R.string.telpon)) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
@@ -167,13 +150,12 @@ fun FormTambahSiswa(
                 )
             )
         }
-
-        androidx.compose.material3.HorizontalDivider(
+        HorizontalDivider(
             modifier = Modifier.padding(
                 bottom = dimensionResource(id = R.dimen.padding_medium)
             ),
             thickness = dimensionResource(id = R.dimen.padding_small),
-            color = androidx.compose.material3.DividerDefaults.color
+            color = DividerDefaults.color
         )
     }
 }
