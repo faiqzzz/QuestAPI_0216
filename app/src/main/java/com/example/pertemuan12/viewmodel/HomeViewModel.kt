@@ -17,10 +17,7 @@ sealed interface StatusUiSiswa {
     object Loading : StatusUiSiswa
 }
 
-class HomeViewModel(
-    private val repositoryDataSiswa: RepositoryDataSiswa
-) : ViewModel() {
-
+class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
     var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
 
@@ -32,20 +29,10 @@ class HomeViewModel(
         viewModelScope.launch {
             listSiswa = StatusUiSiswa.Loading
             listSiswa = try {
-                val data = repositoryDataSiswa.getDataSiswa()
-                println("DATA SISWA BERHASIL: $data")
-                StatusUiSiswa.Success(data)
+                StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
             } catch (e: IOException) {
-                e.printStackTrace()
-                println("ERROR IO LOAD SISWA: ${e.message}")
                 StatusUiSiswa.Error
             } catch (e: HttpException) {
-                e.printStackTrace()
-                println("ERROR HTTP LOAD SISWA: ${e.message}")
-                StatusUiSiswa.Error
-            } catch (e: Exception) {
-                e.printStackTrace()
-                println("ERROR LOAD SISWA: ${e.message}")
                 StatusUiSiswa.Error
             }
         }
